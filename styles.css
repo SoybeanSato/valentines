@@ -29,12 +29,12 @@ html, body {
 #letter-container {
   display: none;
   flex-direction: column;
-  align-items: center;       /* horizontal center */
-  justify-content: center;   /* vertical center */
+  justify-content: center; /* vertical centering */
+  align-items: center;     /* horizontal centering */
   
   width: 80vw;
-  max-width: 900px;
-  min-width: 600px;
+  max-width: 600px;        /* slightly smaller to feel centered */
+  min-width: 300px;
   
   padding: 50px 30px;
   box-sizing: border-box;
@@ -45,19 +45,19 @@ html, body {
   background-repeat: no-repeat;
 
   text-align: center;
-  position: relative;
+  position: fixed;         /* center in viewport */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* perfect centering */
   z-index: 5;
-  margin: auto;
 }
 
 /* Title text */
 #letter-title {
   font-size: 2rem;
-  margin-top: 20px;
-  margin-bottom: 25px;
+  margin: 0 0 25px 0;
   color: black;
   font-family: "Pixelify Sans", monospace;
-  z-index: 3;
 }
 
 /* Cat image */
@@ -66,17 +66,16 @@ html, body {
   height: auto;
   margin-bottom: 30px;
   display: block;
-  z-index: 2;
 }
 
 /* Buttons container */
 .buttons {
   display: flex;
-  justify-content: center;  /* horizontal center */
+  justify-content: center; /* horizontal centering */
   align-items: center;
   gap: 25px;
-  width: 100%;
   margin-bottom: 30px;
+  width: 100%;
 }
 
 /* Buttons size */
@@ -111,5 +110,4 @@ html, body {
   max-width: 80%;
   text-align: center;
   display: none;
-  z-index: 3;
 }
