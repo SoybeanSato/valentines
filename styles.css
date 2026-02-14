@@ -1,123 +1,117 @@
-/* ================= Full Screen & Body ================= */
+/* Full-screen body with background */
 html, body {
-    margin: 0;
-    padding: 0;
-    height: 100%;
-    width: 100%;
-    font-family: "Pixelify Sans", sans-serif;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  font-family: "Pixelify Sans", sans-serif;
 }
 
 body {
-    display: flex;
-    justify-content: center; /* centers envelope initially */
-    align-items: center;
-    background-image: url("heart-bg.png"); /* your background image */
-    background-size: cover;
-    background-position: center;
+  display: flex;
+  justify-content: center; /* center envelope initially */
+  align-items: center;
+  background: url("heart-bg.png") no-repeat center center;
+  background-size: cover;
 }
 
-/* ================= Envelope ================= */
+/* Envelope */
 #envelope-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  text-align: center;
 }
 
 #envelope {
-    width: 200px;
-    animation: pulse 1.5s infinite;
+  width: 200px;
+  animation: pulse 1.5s infinite;
 }
 
 @keyframes pulse {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.1); }
-    100% { transform: scale(1); }
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
 }
 
-/* ================= Letter Container ================= */
+/* Letter container */
 #letter-container {
-    display: none; /* hidden initially */
-    position: fixed;
-    inset: 0; /* covers full viewport */
-    justify-content: center; /* horizontal center */
-    align-items: center;     /* vertical center */
-    text-align: center;
-    display: flex;           /* must be flex */
+  display: none; /* hidden initially */
+  position: fixed;
+  inset: 0; /* covers full viewport */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
 }
 
-/* ================= Letter Window ================= */
+/* Letter window */
 .letter-window {
-    width: 80vw;
-    max-width: 600px;
-    aspect-ratio: 3/2;
-    background-color: #ffe4e1; /* fallback color if window.png missing */
-    border-radius: 12px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center; /* vertically centers cat + buttons */
-    align-items: center;     /* horizontally centers content */
-    text-align: center;
-    gap: 15px;
-    padding: 20px;
-    transform: scale(1.2);
-    opacity: 0;
-    transition: transform 0.6s ease, opacity 0.6s ease;
+  width: 80vw;
+  max-width: 600px;
+  aspect-ratio: 3/2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* vertically center content */
+  align-items: center;     /* horizontally center content */
+  text-align: center;
+  gap: 15px;
+  padding: 20px;
+  border-radius: 12px;
+  transform: scale(1.2);
+  opacity: 0;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+
+  /* background image if available */
+  background: url("window.png") no-repeat center center;
+  background-size: contain;
+
+  /* fallback color if window.png missing */
+  background-color: #ffe4e1;
 }
 
 .letter-window.open {
-    transform: scale(1);
-    opacity: 1;
+  transform: scale(1);
+  opacity: 1;
 }
 
 .letter-window.final .cat {
-    width: 180px; /* smaller when final */
+  width: 180px; /* smaller when final */
 }
 
-/* ================= Headings & Cat ================= */
+/* Headings and cat */
 h1 {
-    font-size: 28px;
-    margin: 0;
+  font-size: 28px;
+  margin: 0;
 }
 
 .cat {
-    width: 200px;
-    margin: 10px 0;
-    transition: width 0.4s ease;
+  width: 200px;
+  margin: 10px 0;
+  transition: width 0.4s ease;
 }
 
-/* ================= Buttons ================= */
+/* Buttons */
 .buttons {
-    display: flex;
-    justify-content: center;
-    gap: 25px;
-    position: relative;
-}
-
-.no-wrapper {
-    position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
 }
 
 .btn {
-    width: 120px;
-    cursor: pointer;
-    user-select: none;
+  width: 120px;
+  cursor: pointer;
+  user-select: none;
 }
 
-.yes-btn,
-.no-btn {
-    width: 120px;
-    height: auto;
-}
-
-/* ================= Final Text ================= */
+/* Final text */
 .final-text {
-    font-size: 22px;
-    line-height: 1.4;
-    text-align: center;
-    display: inline-block;
-    padding: 10px 20px;
-    background-color: rgba(255,240,240,0.5);
-    border-radius: 12px;
+  font-size: 22px;
+  line-height: 1.4;
+  text-align: center;
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: rgba(255,240,240,0.5);
+  border-radius: 12px;
 }
