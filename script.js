@@ -1,14 +1,15 @@
 const envelope = document.getElementById("envelope-container");
 const letter = document.getElementById("letter-container");
 
-const yesBtn = document.querySelector(".yes-btn");
 const noBtn = document.querySelector(".no-btn");
+const yesBtn = document.querySelector(".yes-btn");
 
 const title = document.getElementById("letter-title");
-const cat = document.getElementById("letter-cat");
+const catImg = document.getElementById("letter-cat");
+const buttons = document.getElementById("letter-buttons");
 const finalText = document.getElementById("final-text");
 
-// Show the letter when envelope is clicked
+// Open the letter on envelope click
 envelope.addEventListener("click", () => {
     envelope.style.display = "none";
     letter.style.display = "flex";
@@ -17,18 +18,17 @@ envelope.addEventListener("click", () => {
     }, 50);
 });
 
-// Move NO button away
+// Make the NO button move away
 noBtn.addEventListener("mouseover", () => {
     const x = Math.random() * 300 - 150;
     const y = Math.random() * 300 - 150;
     noBtn.style.transform = `translate(${x}px, ${y}px)`;
 });
 
-// YES clicked
+// YES button clicked
 yesBtn.addEventListener("click", () => {
     title.textContent = "Yippeeee!";
-    cat.src = "cat_dance.gif"; // must be correct filename
-    document.querySelector(".buttons").style.display = "none";
+    catImg.src = "cat_dance.gif";
+    buttons.style.display = "none";
     finalText.style.display = "block";
 });
-

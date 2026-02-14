@@ -1,26 +1,29 @@
+/* Make sure HTML and body fill the screen */
 html, body {
     height: 100%;
     margin: 0;
 }
 
+/* Body Background and Centering */
 body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-image: url("heart-bg.jpg"); /* must be correct filename here */
+    background-image: url("heart-bg.jpg"); /* MUST match your file name */
+    background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
     font-family: "Pixelify Sans", sans-serif;
 }
 
-/* Envelope screen */
+/* Envelope Screen */
 #envelope-container {
     text-align: center;
     cursor: pointer;
 }
 
 #envelope {
-    width: 180px;
+    width: 200px;
     animation: pulse 1.5s infinite;
 }
 
@@ -30,7 +33,7 @@ body {
     100% { transform: scale(1); }
 }
 
-/* Letter container */
+/* Letter Container centered */
 #letter-container {
     display: none;
     position: fixed;
@@ -40,46 +43,50 @@ body {
     align-items: center;
 }
 
+/* Letter Window with background */
 .letter-window {
-    width: 85vw;
-    max-width: 600px;
+    width: 80vw;
+    max-width: 700px;
     padding: 20px;
     text-align: center;
-    background-image: url("window.png"); /* must be correct filename here */
+    background-image: url("window.png"); /* MUST match your file name */
+    background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
-    background-repeat: no-repeat;
-    border-radius: 10px;
+    border-radius: 12px;
     opacity: 0;
     transform: scale(1.2);
-    transition: transform 0.6s ease, opacity 0.6s ease;
+    transition: transform 0.6s, opacity 0.6s;
 }
 
+/* Show the letter window */
 .letter-window.open {
     opacity: 1;
     transform: scale(1);
 }
 
+/* Cat and buttons */
 .cat {
-    width: 200px;
+    width: 220px;
     margin: 10px auto;
 }
 
 .buttons {
     display: flex;
     justify-content: center;
-    gap: 25px;
+    gap: 30px;
 }
 
 .btn {
-    width: 100px;
+    width: 110px;
     cursor: pointer;
 }
 
+/* Final text hidden until yes clicked */
 #final-text {
     display: none;
     font-size: 22px;
     padding: 10px;
-    background: rgba(255, 240, 240, 0.6);
+    background-color: rgba(255,240,240,0.7);
     border-radius: 10px;
 }

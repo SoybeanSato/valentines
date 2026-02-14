@@ -1,31 +1,34 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
+    <link rel="stylesheet" href="style.css" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Valentine Letter</title>
-    <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <!-- Envelope screen -->
+    <!-- Envelope Screen -->
     <div id="envelope-container">
-        <img src="envelope.png" id="envelope" alt="Envelope" />
-        <p>♡ Letter for You ♡</p>
+      <img src="envelope.png" alt="Envelope" id="envelope" />
+      <p>♡ Letter for You ♡</p>
     </div>
 
-    <!-- Letter screen -->
+    <!-- Letter Screen -->
     <div id="letter-container">
-        <div class="letter-window">
-            <h1 id="letter-title">Will you be my Valentine?</h1>
-            <img src="cat_heart.gif" id="letter-cat" class="cat" />
+      <div class="letter-window">
+        <h1 id="letter-title">Will you be my Valentine?</h1>
 
-            <div class="buttons">
-                <img src="yes.png" alt="Yes" class="btn yes-btn" />
-                <img src="no.png" alt="No" class="btn no-btn" />
-            </div>
+        <img src="cat_heart.gif" class="cat" id="letter-cat" />
 
-            <p id="final-text">Whole Day Date Tomorrow!</p>
+        <div class="buttons" id="letter-buttons">
+          <img src="yes.png" class="btn yes-btn" alt="Yes" />
+          <img src="no.png" class="btn no-btn" alt="No" />
         </div>
+
+        <p id="final-text">
+          <strong>Valentine Date:</strong> Whole Day Date Tommorow!
+        </p>
+      </div>
     </div>
 
     <script src="script.js"></script>
