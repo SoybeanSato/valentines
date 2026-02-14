@@ -1,28 +1,23 @@
-/* === Reset & Full Screen === */
+/* === Full screen background === */
 html, body {
   margin: 0;
   padding: 0;
   height: 100%;
   width: 100%;
   font-family: 'Pixelify Sans', sans-serif;
-}
-
-body {
-  display: flex;
-  justify-content: center;
-  align-items: center;
   background: url('heart-bg.png') no-repeat center center;
   background-size: cover;
+  position: relative;
 }
 
 /* === Envelope === */
 #envelope-container {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* perfect centering */
   text-align: center;
+  cursor: pointer;
 }
 
 #envelope {
@@ -39,15 +34,10 @@ body {
 /* === Letter Container === */
 #letter-container {
   display: none; /* hidden initially */
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center; /* center horizontally */
-  align-items: center;     /* center vertically */
-  background: rgba(0,0,0,0.2); /* optional overlay */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* perfect centering */
 }
 
 /* === Letter Window === */
@@ -58,13 +48,12 @@ body {
   align-items: center;
   text-align: center;
   gap: 15px;
-  width: 400px; /* fixed width for consistency */
-  max-width: 90vw;
+  width: 400px; /* fixed width */
   padding: 20px;
   border-radius: 12px;
   background: url('window.png') no-repeat center center;
   background-size: contain;
-  background-color: #ffe4e1; /* fallback if window.png missing */
+  background-color: #ffe4e1; /* fallback */
   transform: scale(1.2);
   opacity: 0;
   transition: transform 0.6s ease, opacity 0.6s ease;
