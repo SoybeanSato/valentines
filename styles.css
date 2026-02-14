@@ -1,24 +1,25 @@
-/* Full-screen body with background */
+/* === Reset & Full Screen === */
 html, body {
   margin: 0;
   padding: 0;
   height: 100%;
   width: 100%;
-  font-family: "Pixelify Sans", sans-serif;
+  font-family: 'Pixelify Sans', sans-serif;
 }
 
 body {
   display: flex;
-  justify-content: center; /* center envelope initially */
+  justify-content: center;
   align-items: center;
-  background: url("heart-bg.png") no-repeat center center;
+  background: url('heart-bg.png') no-repeat center center;
   background-size: cover;
 }
 
-/* Envelope */
+/* === Envelope === */
 #envelope-container {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   align-items: center;
   cursor: pointer;
   text-align: center;
@@ -30,45 +31,43 @@ body {
 }
 
 @keyframes pulse {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.1); }
-  100% { transform: scale(1); }
+  0% { transform: scale(1);}
+  50% { transform: scale(1.1);}
+  100% { transform: scale(1);}
 }
 
-/* Letter container */
+/* === Letter Container === */
 #letter-container {
   display: none; /* hidden initially */
   position: fixed;
-  inset: 0; /* covers full viewport */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   display: flex;
+  justify-content: center; /* center horizontally */
+  align-items: center;     /* center vertically */
+  background: rgba(0,0,0,0.2); /* optional overlay */
+}
+
+/* === Letter Window === */
+.letter-window {
+  display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-}
-
-/* Letter window */
-.letter-window {
-  width: 80vw;
-  max-width: 600px;
-  aspect-ratio: 3/2;
-  display: flex;
-  flex-direction: column;
-  justify-content: center; /* vertically center content */
-  align-items: center;     /* horizontally center content */
-  text-align: center;
   gap: 15px;
+  width: 400px; /* fixed width for consistency */
+  max-width: 90vw;
   padding: 20px;
   border-radius: 12px;
+  background: url('window.png') no-repeat center center;
+  background-size: contain;
+  background-color: #ffe4e1; /* fallback if window.png missing */
   transform: scale(1.2);
   opacity: 0;
   transition: transform 0.6s ease, opacity 0.6s ease;
-
-  /* background image if available */
-  background: url("window.png") no-repeat center center;
-  background-size: contain;
-
-  /* fallback color if window.png missing */
-  background-color: #ffe4e1;
 }
 
 .letter-window.open {
@@ -76,42 +75,34 @@ body {
   opacity: 1;
 }
 
-.letter-window.final .cat {
-  width: 180px; /* smaller when final */
-}
-
-/* Headings and cat */
-h1 {
-  font-size: 28px;
-  margin: 0;
-}
-
+/* === Cat === */
 .cat {
   width: 200px;
   margin: 10px 0;
-  transition: width 0.4s ease;
 }
 
-/* Buttons */
+.letter-window.final .cat {
+  width: 180px;
+}
+
+/* === Buttons === */
 .buttons {
   display: flex;
   justify-content: center;
-  gap: 25px;
+  gap: 20px;
 }
 
 .btn {
   width: 120px;
   cursor: pointer;
-  user-select: none;
 }
 
-/* Final text */
+/* === Final Text === */
 .final-text {
-  font-size: 22px;
-  line-height: 1.4;
-  text-align: center;
-  display: inline-block;
-  padding: 10px 20px;
+  display: none; /* show after YES */
+  font-size: 20px;
   background-color: rgba(255,240,240,0.5);
+  padding: 10px 15px;
   border-radius: 12px;
 }
+
