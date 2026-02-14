@@ -1,22 +1,22 @@
-/* Make sure HTML and body fill the screen */
+/* ------------ ensure full screen ------------ */
 html, body {
     height: 100%;
     margin: 0;
 }
 
-/* Body Background and Centering */
+/* ------------ body background & centering ------------ */
 body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-image: url("heart-bg.jpg"); /* MUST match your file name */
+    background-image: url("heart-bg.jpg"); /* background heart */
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
     font-family: "Pixelify Sans", sans-serif;
 }
 
-/* Envelope Screen */
+/* ------------ Envelope screen ------------ */
 #envelope-container {
     text-align: center;
     cursor: pointer;
@@ -28,44 +28,48 @@ body {
 }
 
 @keyframes pulse {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.1); }
-    100% { transform: scale(1); }
+    0% {transform: scale(1);}
+    50% {transform: scale(1.1);}
+    100% {transform: scale(1);}
 }
 
-/* Letter Container centered */
+/* ------------ Letter container (initially hidden) ------------ */
 #letter-container {
-    display: none;
+    display: none;      /* hidden until envelope clicked */
     position: fixed;
     inset: 0;
-    display: flex;
     justify-content: center;
     align-items: center;
+    pointer-events: none;  /* prevent blocking clicks */
 }
 
-/* Letter Window with background */
+#letter-container.show {
+    display: flex;
+    pointer-events: auto;  /* allow interaction once shown */
+}
+
+/* ------------ Letter window background ------------ */
 .letter-window {
     width: 80vw;
     max-width: 700px;
     padding: 20px;
     text-align: center;
-    background-image: url("window.png"); /* MUST match your file name */
+    background-image: url("window.png"); /* window background */
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
     border-radius: 12px;
     opacity: 0;
     transform: scale(1.2);
-    transition: transform 0.6s, opacity 0.6s;
+    transition: transform 0.6s ease, opacity 0.6s ease;
 }
 
-/* Show the letter window */
 .letter-window.open {
     opacity: 1;
     transform: scale(1);
 }
 
-/* Cat and buttons */
+/* ------------ Cat & Buttons ------------ */
 .cat {
     width: 220px;
     margin: 10px auto;
@@ -82,11 +86,11 @@ body {
     cursor: pointer;
 }
 
-/* Final text hidden until yes clicked */
+/* ------------ Final text ------------ */
 #final-text {
     display: none;
     font-size: 22px;
+    background: rgba(255, 240, 240, 0.7);
     padding: 10px;
-    background-color: rgba(255,240,240,0.7);
     border-radius: 10px;
 }
