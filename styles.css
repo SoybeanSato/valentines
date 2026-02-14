@@ -9,8 +9,8 @@ html, body {
   background-repeat: no-repeat;
 
   display: flex;
-  justify-content: center;
-  align-items: center;
+  justify-content: center; /* horizontal center */
+  align-items: center;     /* vertical center */
 }
 
 /* Envelope screen */
@@ -27,16 +27,16 @@ html, body {
 /* Letter screen */
 #letter-container {
   display: none;
+  display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start; /* content starts near top */
+  justify-content: flex-start; /* content starts from top */
   
   width: 80vw;        /* responsive width */
-  max-width: 900px;   /* largest allowed width */
-  min-width: 600px;   /* minimum width to fit content */
+  max-width: 900px;   /* max width */
+  min-width: 600px;   /* min width */
   
-  height: auto;       /* container grows with content */
-  padding: 50px 30px 30px 30px; /* space inside container */
+  padding: 50px 30px 50px 30px; /* padding inside container */
   box-sizing: border-box;
 
   background-image: url("window.png");
@@ -48,14 +48,14 @@ html, body {
   position: relative;
   z-index: 5;
 
-  /* center container vertically and horizontally */
-  margin: 0 auto;
+  /* center container horizontally on the page */
+  margin: auto;
 }
 
 /* Title text (Yipieeee!) */
 #letter-title {
-  font-size: 2rem;   /* bigger for readability */
-  margin-top: 40px;  /* space above title */
+  font-size: 2rem;   
+  margin-top: 20px;
   margin-bottom: 25px;
   color: black;
   font-family: "Pixelify Sans", monospace;
@@ -64,7 +64,7 @@ html, body {
 
 /* Cat image */
 #letter-cat {
-  width: 300px;      /* bigger cat image */
+  width: 300px;      
   height: auto;
   margin-bottom: 30px;
   position: relative;
@@ -79,6 +79,7 @@ html, body {
   align-items: center;
   margin-bottom: 30px;
   z-index: 3;
+  width: 100%;  /* make buttons container span full width */
 }
 
 /* Buttons size */
@@ -108,8 +109,8 @@ html, body {
   background-color: rgba(255, 240, 240, 0.8);
   border-radius: 12px;
   padding: 12px 25px;
-  margin-top: auto;
+  margin-top: 20px;
   max-width: 80%;
   z-index: 3;
-  margin-left: 15px;
+  text-align: center;  /* center text inside final box */
 }
