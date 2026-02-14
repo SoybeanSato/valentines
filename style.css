@@ -1,25 +1,27 @@
-/* ------------ ensure full screen ------------ */
+/* make sure html and body take full height */
 html, body {
     height: 100%;
     margin: 0;
 }
 
-/* ------------ body background & centering ------------ */
+/* body background and centering */
 body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-image: url("heart-bg.jpg"); /* background heart */
+    background-image: url("heart-bg.jpg"); /* must match filename */
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
     font-family: "Pixelify Sans", sans-serif;
 }
 
-/* ------------ Envelope screen ------------ */
+/* envelope screen */
 #envelope-container {
     text-align: center;
     cursor: pointer;
+    position: relative;
+    z-index: 10; /* makes the envelope clickable above everything */
 }
 
 #envelope {
@@ -28,33 +30,39 @@ body {
 }
 
 @keyframes pulse {
-    0% {transform: scale(1);}
-    50% {transform: scale(1.1);}
-    100% {transform: scale(1);}
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
 }
 
-/* ------------ Letter container (initially hidden) ------------ */
+/* letter screen hidden until clicked */
 #letter-container {
-    display: none;      /* hidden until envelope clicked */
+    display: none; /* hidden initially */
     position: fixed;
     inset: 0;
     justify-content: center;
     align-items: center;
-    pointer-events: none;  /* prevent blocking clicks */
+    pointer-events: none; /* prevents blocking clicks */
+    z-index: 0;
 }
 
 #letter-container.show {
     display: flex;
-    pointer-events: auto;  /* allow interaction once shown */
+    pointer-events: auto; /* allow interaction after shown */
+    z-index: 5;
 }
 
-/* ------------ Letter window background ------------ */
+/* letter window with background */
 .letter-window {
-    width: 80vw;
-    max-width: 700px;
-    padding: 20px;
+    width: 90vw;
+    max-width: 800px;
+    padding: 20px 20px 0 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     text-align: center;
-    background-image: url("window.png"); /* window background */
+    background-image: url("window.png"); /* must match filename */
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
@@ -69,12 +77,28 @@ body {
     transform: scale(1);
 }
 
-/* ------------ Cat & Buttons ------------ */
-.cat {
-    width: 220px;
-    margin: 10px auto;
+/* h1 and p styling */
+h1 {
+    font-size: 30px;
+    margin: 0;
 }
 
+p {
+    font-size: 40px;
+}
+
+/* cat image */
+.cat {
+    width: 250px;
+    margin: 10px 0;
+    transition: width 0.4s ease;
+}
+
+.letter-window.final .cat {
+    width: 180px;
+}
+
+/* buttons */
 .buttons {
     display: flex;
     justify-content: center;
@@ -82,15 +106,17 @@ body {
 }
 
 .btn {
-    width: 110px;
+    width: 120px;
     cursor: pointer;
+    user-select: none;
 }
 
-/* ------------ Final text ------------ */
-#final-text {
-    display: none;
+.final-text {
     font-size: 22px;
-    background: rgba(255, 240, 240, 0.7);
-    padding: 10px;
-    border-radius: 10px;
+    line-height: 1.4;
+    text-align: center;
+    display: none;
+    padding: 10px 20px;
+    background-color: rgba(255,240,240,0.5);
+    border-radius: 12px;
 }
