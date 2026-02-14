@@ -1,112 +1,84 @@
-/* Full page background */
+/* ===== Full Page Background (Hearts) ===== */
 html, body {
   height: 100%;
   margin: 0;
   font-family: "Pixelify Sans", sans-serif;
-  background-image: url("heart-bg.jpg");
+  background-image: url("heart-bg.png"); /* your heart background */
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+}
 
+/* ===== Center Everything Wrapper ===== */
+.main-container {
+  min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-/* Envelope Screen */
-#envelope-container {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  cursor: pointer;
-}
-
-/* Letter Screen */
+/* ===== Letter Window Card ===== */
 #letter-container {
-  display: none;
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-
-  display: flex;
+  display: flex; /* remove display:none while testing */
   flex-direction: column;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
 
-  width: 80vw;
+  width: 90%;
   max-width: 600px;
-  min-width: 300px;
 
-  padding: 50px 30px;
+  padding: 60px 40px;
   box-sizing: border-box;
 
-  background-image: url("window.png");
-  background-size: cover;
+  background-image: url("window.png"); /* window frame */
+  background-size: contain; /* important */
   background-position: center;
   background-repeat: no-repeat;
 
   text-align: center;
 }
 
-/* Letter title */
+/* ===== Title ===== */
 #letter-title {
   font-size: 2rem;
-  margin: 0 0 25px 0;
+  margin-bottom: 20px;
   color: black;
 }
 
-/* Cat image */
+/* ===== Cat Image ===== */
 #letter-cat {
-  width: 300px;
+  width: 280px;
   height: auto;
-  margin-bottom: 30px;
+  margin: 20px 0;
 }
 
-/* Buttons container */
+/* ===== Buttons ===== */
 .buttons {
   display: flex;
   justify-content: center;
-  align-items: center;
   gap: 25px;
-  margin-bottom: 30px;
-  width: auto;
+  margin-top: 20px;
 }
 
-/* YES button */
-.yes-btn {
-  width: 80px;
-  cursor: pointer;
-  display: block;
-}
-
-/* NO button wrapper */
-.no-wrapper {
-  position: relative;
-  display: block;
-  width: 80px;
-  height: auto;
-}
-
-/* NO button */
+/* YES Button */
+.yes-btn,
 .no-btn {
-  width: 80px;
+  width: 90px;
   cursor: pointer;
-  display: block;
-  position: relative;
-  transition: transform 0.3s ease;
+  transition: transform 0.2s ease;
 }
 
-/* Final text */
+.yes-btn:hover,
+.no-btn:hover {
+  transform: scale(1.1);
+}
+
+/* ===== Final Text ===== */
 .final-text {
   font-size: 22px;
-  background-color: rgba(255, 240, 240, 0.8);
+  background-color: rgba(255, 240, 240, 0.9);
   border-radius: 12px;
   padding: 12px 25px;
   margin-top: 20px;
-  max-width: 80%;
-  text-align: center;
   display: none;
 }
