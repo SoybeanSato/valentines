@@ -11,8 +11,8 @@ html, body {
   display: flex;
   justify-content: center; /* horizontal center */
   align-items: center;     /* vertical center */
+  flex-direction: column;  /* allow vertical stacking */
 }
-
 /* Envelope screen */
 #envelope-container {
   display: flex;
