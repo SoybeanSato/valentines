@@ -19,9 +19,12 @@ envelope.addEventListener("click", () => {
     }, 50);
 });
 
-// Move NO button
+// Move NO button when hovering
 noBtn.addEventListener("mouseover", () => {
-    const distance = 150;
+    // reset position first
+    noBtn.style.transform = "translate(0, 0)";
+
+    const distance = 150; // max distance in px
     const angle = Math.random() * Math.PI * 2;
 
     const moveX = Math.cos(angle) * distance;

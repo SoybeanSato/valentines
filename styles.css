@@ -9,8 +9,8 @@ html, body {
   background-repeat: no-repeat;
 
   display: flex;
-  justify-content: center;
-  align-items: center;
+  justify-content: center; /* horizontal center */
+  align-items: center;     /* vertical center */
   flex-direction: column;
 }
 
@@ -29,8 +29,8 @@ html, body {
 #letter-container {
   display: none;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  align-items: center;       /* horizontal center */
+  justify-content: center;   /* vertical center */
   
   width: 80vw;
   max-width: 900px;
@@ -72,12 +72,11 @@ html, body {
 /* Buttons container */
 .buttons {
   display: flex;
-  gap: 25px;
-  justify-content: center;
+  justify-content: center;  /* horizontal center */
   align-items: center;
-  margin-bottom: 30px;
+  gap: 25px;
   width: 100%;
-  z-index: 3;
+  margin-bottom: 30px;
 }
 
 /* Buttons size */
@@ -86,19 +85,20 @@ html, body {
   height: 35px;
   cursor: pointer;
   user-select: none;
+  display: block; /* ensures flex centering works */
 }
 
-/* Yes button */
+/* YES button */
 .yes-btn {
   position: relative;
   transition: transform 0.3s ease;
 }
 
-/* No button */
+/* NO button */
 .no-btn {
   position: relative;
   cursor: default;
-  transition: transform 0.15s ease;
+  transition: transform 0.3s ease;
 }
 
 /* Final text */
