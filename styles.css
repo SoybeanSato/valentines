@@ -1,140 +1,155 @@
 /* ===== GLOBAL ===== */
 
 body {
-    margin: 0;
-    min-height: 100vh;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    background-image: url("heart-bg.png");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-
-    font-family: "Pixelify Sans", sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Pixelify Sans", sans-serif;
 }
 
 /* ===== ENVELOPE SCREEN ===== */
 
 #envelope-container {
-    text-align: center;
-    cursor: pointer;
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  background-image: url("heart-bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  z-index: 999;
+  cursor: pointer;
 }
 
 #envelope {
-    width: 220px;
-    animation: pulse 1.5s infinite;
+  width: 220px;
+  animation: pulse 1.5s infinite;
 }
 
 .envelope-text {
-    font-size: 20px;
-    margin-top: 10px;
+  font-size: 20px;
+  margin-top: 10px;
 }
 
 @keyframes pulse {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.1); }
-    100% { transform: scale(1); }
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 /* ===== LETTER SCREEN ===== */
 
 #letter-container {
-    display: none;
-    position: fixed;
-    inset: 0;
+  display: none;
+  position: fixed;
+  inset: 0;
 
-    justify-content: center;
-    align-items: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background-image: url("heart-bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 /* Window container */
 .letter-window {
-    position: relative;
-    width: 90vw;
-    max-width: 800px;
-    aspect-ratio: 3/2;
+  position: relative;
+  width: 90vw;
+  max-width: 800px;
+  aspect-ratio: 3 / 2;
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 
-    transform: scale(1.2);
-    opacity: 0;
-    transition: transform 0.6s ease, opacity 0.6s ease;
+  transform: scale(1.2);
+  opacity: 0;
+  transition: transform 0.6s ease, opacity 0.6s ease;
 }
 
 .letter-window.open {
-    transform: scale(1);
-    opacity: 1;
+  transform: scale(1);
+  opacity: 1;
 }
 
 /* Window frame image */
 .window-frame {
-    position: absolute;
-    width: 100%;
-    height: auto;
-    z-index: 1;
+  position: absolute;
+  width: 100%;
+  height: auto;
+  z-index: 1;
 }
 
 /* Content inside window */
 .letter-content {
-    position: relative;
-    z-index: 2;
+  position: relative;
+  z-index: 2;
 
-    width: 70%;
-    text-align: center;
+  width: 70%;
+  text-align: center;
 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
 }
 
 /* Title */
 h1 {
-    font-size: 28px;
-    margin: 0;
+  font-size: 28px;
+  margin: 0;
 }
 
 /* Cat */
 .cat {
-    width: 220px;
-    max-width: 80%;
-    transition: width 0.4s ease;
+  width: 220px;
+  max-width: 80%;
+  transition: width 0.4s ease;
 }
 
 /* Buttons */
 .buttons {
-    display: flex;
-    gap: 40px;
-    justify-content: center;
-    position: relative;
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  position: relative;
 }
 
 .btn {
-    width: 120px;
-    cursor: pointer;
-    user-select: none;
-    transition: transform 0.2s ease;
+  width: 120px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.2s ease;
 }
 
 .btn:hover {
-    transform: scale(1.1);
+  transform: scale(1.1);
 }
 
 .no-btn {
-    position: relative;
+  position: relative;
 }
 
 /* Final text */
 .final-text {
-    display: none;
-    font-size: 20px;
-    line-height: 1.4;
-    padding: 10px 20px;
-    background-color: rgba(255, 240, 240, 0.7);
-    border-radius: 12px;
+  display: none;
+  font-size: 20px;
+  line-height: 1.4;
+  padding: 10px 20px;
+  background-color: rgba(255, 240, 240, 0.7);
+  border-radius: 12px;
 }

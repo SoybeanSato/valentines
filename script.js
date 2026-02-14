@@ -10,31 +10,32 @@ const catImg = document.getElementById("letter-cat");
 const buttons = document.getElementById("letter-buttons");
 const finalText = document.getElementById("final-text");
 
-// Open Letter
+// Open Letter on envelope click
 envelope.addEventListener("click", () => {
-    envelope.style.display = "none";
-    letter.style.display = "flex";
+  envelope.style.display = "none";
+  letter.style.display = "flex";
 
-    setTimeout(() => {
-        document.querySelector(".letter-window").classList.add("open");
-    }, 50);
+  setTimeout(() => {
+    document.querySelector(".letter-window").classList.add("open");
+  }, 50);
 });
 
-// Move NO button randomly
+// Move NO button randomly on hover
 noBtn.addEventListener("mouseover", () => {
-    const distance = 150;
-    const angle = Math.random() * Math.PI * 2;
+  const distance = 150;
+  const angle = Math.random() * Math.PI * 2;
 
-    const moveX = Math.cos(angle) * distance;
-    const moveY = Math.sin(angle) * distance;
+  const moveX = Math.cos(angle) * distance;
+  const moveY = Math.sin(angle) * distance;
 
-    noBtn.style.transform = `translate(${moveX}px, ${moveY}px)`;
+  noBtn.style.transform = `translate(${moveX}px, ${moveY}px)`;
 });
 
 // YES button clicked
 yesBtn.addEventListener("click", () => {
-    title.textContent = "YIPPEEEE! 💖";
-    catImg.src = "cat_dance.gif";
-    buttons.style.display = "none";
-    finalText.style.display = "block";
+  title.textContent = "YIPPEEEE! 💖";
+  catImg.src = "cat_dance.gif";
+  buttons.style.display = "none";
+  finalText.style.display = "block";
 });
+
