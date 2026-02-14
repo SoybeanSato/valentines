@@ -1,43 +1,34 @@
-// Elements
 const envelope = document.getElementById("envelope-container");
 const letter = document.getElementById("letter-container");
+
+const yesBtn = document.querySelector(".yes-btn");
 const noBtn = document.querySelector(".no-btn");
-const yesBtn = document.querySelector(".btn[alt='Yes']");
 
 const title = document.getElementById("letter-title");
-const catImg = document.getElementById("letter-cat");
-const buttons = document.getElementById("letter-buttons");
+const cat = document.getElementById("letter-cat");
 const finalText = document.getElementById("final-text");
 
-// Click Envelope
+// Show the letter when envelope is clicked
 envelope.addEventListener("click", () => {
     envelope.style.display = "none";
     letter.style.display = "flex";
-
     setTimeout(() => {
         document.querySelector(".letter-window").classList.add("open");
     }, 50);
 });
 
-// Move the NO button randomly
+// Move NO button away
 noBtn.addEventListener("mouseover", () => {
-    const min = 200;
-    const max = 200;
-    const distance = Math.random() * (max - min) + min;
-    const angle = Math.random() * Math.PI * 2;
-
-    const moveX = Math.cos(angle) * distance;
-    const moveY = Math.sin(angle) * distance;
-
-    noBtn.style.transition = "transform 0.3s ease";
-    noBtn.style.transform = `translate(${moveX}px, ${moveY}px)`;
+    const x = Math.random() * 300 - 150;
+    const y = Math.random() * 300 - 150;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
 });
 
-// YES button clicked
+// YES clicked
 yesBtn.addEventListener("click", () => {
     title.textContent = "Yippeeee!";
-    catImg.src = "cat_dance.gif";
-    document.querySelector(".letter-window").classList.add("final");
-    buttons.style.display = "none";
+    cat.src = "cat_dance.gif"; // must be correct filename
+    document.querySelector(".buttons").style.display = "none";
     finalText.style.display = "block";
 });
+
