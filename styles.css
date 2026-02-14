@@ -1,41 +1,20 @@
-/* Full page background */
-html, body {
-  height: 100%;
-  margin: 0;
-  font-family: "Pixelify Sans", sans-serif;
-  background-image: url("heart-bg.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-
-  display: flex;
-  justify-content: center; /* horizontal center */
-  align-items: center;     /* vertical center */
-  flex-direction: column;
-}
-
-/* Envelope screen */
-#envelope-container {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  cursor: pointer;
-  z-index: 5;
-}
-
-/* Letter screen */
+/* Letter container: centered in viewport */
 #letter-container {
   display: none;
+  position: fixed;        /* center in viewport */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  
+  display: flex;
   flex-direction: column;
   justify-content: center; /* vertical centering */
   align-items: center;     /* horizontal centering */
-  
+
   width: 80vw;
-  max-width: 600px;        /* slightly smaller to feel centered */
+  max-width: 600px;
   min-width: 300px;
-  
+
   padding: 50px 30px;
   box-sizing: border-box;
 
@@ -45,52 +24,27 @@ html, body {
   background-repeat: no-repeat;
 
   text-align: center;
-  position: fixed;         /* center in viewport */
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%); /* perfect centering */
   z-index: 5;
 }
 
-/* Title text */
-#letter-title {
-  font-size: 2rem;
-  margin: 0 0 25px 0;
-  color: black;
-  font-family: "Pixelify Sans", monospace;
-}
-
-/* Cat image */
-#letter-cat {
-  width: 300px;
-  height: auto;
-  margin-bottom: 30px;
-  display: block;
-}
-
-/* Buttons container */
+/* Buttons container: shrink to content so flex centering works */
 .buttons {
   display: flex;
-  justify-content: center; /* horizontal centering */
+  justify-content: center;  /* center inside container */
   align-items: center;
   gap: 25px;
+  width: auto;              /* shrink to buttons */
   margin-bottom: 30px;
-  width: 100%;
 }
 
-/* Buttons size */
+/* Buttons */
 .btn {
   width: 80px;
   height: 35px;
   cursor: pointer;
   user-select: none;
-  display: block; /* ensures flex centering works */
-}
-
-/* YES button */
-.yes-btn {
-  position: relative;
-  transition: transform 0.3s ease;
+  display: block;
+  margin: 0 auto;           /* start centered */
 }
 
 /* NO button */
@@ -98,16 +52,4 @@ html, body {
   position: relative;
   cursor: default;
   transition: transform 0.3s ease;
-}
-
-/* Final text */
-.final-text {
-  font-size: 22px;
-  background-color: rgba(255, 240, 240, 0.8);
-  border-radius: 12px;
-  padding: 12px 25px;
-  margin-top: 20px;
-  max-width: 80%;
-  text-align: center;
-  display: none;
 }
