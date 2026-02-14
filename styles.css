@@ -1,22 +1,22 @@
-/* ================= Body ================= */
+/* ================= Full Screen & Body ================= */
 html, body {
     margin: 0;
     padding: 0;
     height: 100%;
     width: 100%;
+    font-family: "Pixelify Sans", sans-serif;
 }
 
 body {
     display: flex;
-    justify-content: center;
+    justify-content: center; /* centers envelope initially */
     align-items: center;
-    background-image: url("heart-bg.png"); /* make sure the file exists */
+    background-image: url("heart-bg.png"); /* your background image */
     background-size: cover;
     background-position: center;
-    font-family: "Pixelify Sans", sans-serif;
 }
 
-/* ================= Envelope Screen ================= */
+/* ================= Envelope ================= */
 #envelope-container {
     display: flex;
     flex-direction: column;
@@ -25,25 +25,26 @@ body {
     cursor: pointer;
 }
 
+#envelope {
+    width: 200px;
+    animation: pulse 1.5s infinite;
+}
+
 @keyframes pulse {
     0% { transform: scale(1); }
     50% { transform: scale(1.1); }
     100% { transform: scale(1); }
 }
 
-#envelope {
-    width: 200px;
-    animation: pulse 1.5s infinite;
-}
-
-/* ================= Letter Screen ================= */
+/* ================= Letter Container ================= */
 #letter-container {
-    display: none; /* hidden by default */
+    display: none; /* hidden initially */
     position: fixed;
-    inset: 0;
-    justify-content: center;
-    align-items: center;
+    inset: 0; /* covers full viewport */
+    justify-content: center; /* horizontal center */
+    align-items: center;     /* vertical center */
     text-align: center;
+    display: flex;           /* must be flex */
 }
 
 /* ================= Letter Window ================= */
@@ -51,24 +52,18 @@ body {
     width: 80vw;
     max-width: 600px;
     aspect-ratio: 3/2;
+    background-color: #ffe4e1; /* fallback color if window.png missing */
+    border-radius: 12px;
     display: flex;
     flex-direction: column;
-    justify-content: center;  /* vertical center of content */
-    align-items: center;      /* horizontal center */
+    justify-content: center; /* vertically centers cat + buttons */
+    align-items: center;     /* horizontally centers content */
     text-align: center;
-    background: url("window.png") no-repeat center center;
-    background-size: contain;
-    border-radius: 12px;
     gap: 15px;
     padding: 20px;
     transform: scale(1.2);
     opacity: 0;
     transition: transform 0.6s ease, opacity 0.6s ease;
-}
-
-/* Fallback if window.png not available */
-.letter-window:empty {
-    background-color: #ffe4e1; /* light pink */
 }
 
 .letter-window.open {
@@ -77,20 +72,15 @@ body {
 }
 
 .letter-window.final .cat {
-    width: 180px;
+    width: 180px; /* smaller when final */
 }
 
-/* ================= Headings & Text ================= */
+/* ================= Headings & Cat ================= */
 h1 {
     font-size: 28px;
     margin: 0;
 }
 
-p {
-    font-size: 36px;
-}
-
-/* ================= Cat ================= */
 .cat {
     width: 200px;
     margin: 10px 0;
@@ -119,20 +109,6 @@ p {
 .no-btn {
     width: 120px;
     height: auto;
-}
-
-.yes-btn {
-    position: relative;
-    z-index: 2;
-    transform-origin: center center;
-    transition: transform 0.3s ease;
-}
-
-.no-btn {
-    z-index: 1;
-    position: relative;
-    transition: transform 0.15s ease;
-    cursor: default;
 }
 
 /* ================= Final Text ================= */
