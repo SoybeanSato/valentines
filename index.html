@@ -1,61 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Valentine</title>
-  <style>
-    body {
-      margin: 0;
-      padding: 0;
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      background-image: url('134c28b2-2df1-4f4f-af56-c3ef1ab7b881.png');
-      background-size: cover; /* makes image cover the screen */
-      background-position: center;
-      font-family: Arial, sans-serif;
-    }
-
-    h1 {
-      color: white; /* or any color you like for visibility */
-      margin-bottom: 20px;
-    }
-
-    img {
-      width: 150px; /* adjust as needed */
-      margin-bottom: 20px;
-    }
-
-    .buttons {
-      display: flex;
-      gap: 20px;
-    }
-
-    .buttons button {
-      padding: 15px 30px;
-      font-size: 20px;
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
-      background-color: rgba(255, 0, 0, 0.7);
-      color: white;
-      transition: transform 0.2s;
-    }
-
-    .buttons button:hover {
-      transform: scale(1.1);
-    }
-  </style>
+<meta charset="UTF-8">
+<title>Valentine</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Will you be my Valentine?</h1>
-  <img src="134c28b2-2df1-4f4f-af56-c3ef1ab7b881.png" alt="Cat with heart">
-  <div class="buttons">
-    <button>YES</button>
-    <button>NO</button>
+
+<!-- Envelope Screen -->
+<div id="envelope-container">
+  <img src="134c28b2-2df1-4f4f-af56-c3ef1ab7b881.png" alt="Envelope" width="150">
+  <h1>Click the envelope!</h1>
+</div>
+
+<!-- Letter Screen -->
+<div id="letter-container">
+  <div class="letter-window">
+    <h1 id="letter-title">Will you be my Valentine?</h1>
+    <img id="letter-cat" src="134c28b2-2df1-4f4f-af56-c3ef1ab7b881.png" alt="Cat with heart">
+    <div class="buttons" id="letter-buttons">
+      <button class="btn yes-btn" alt="Yes">YES</button>
+      <button class="btn no-btn">NO</button>
+    </div>
+    <div class="final-text" id="final-text">
+      Yay! You made me so happy! 💖
+    </div>
   </div>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
